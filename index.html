@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KAZANDIN! 🎉</title>
+  <style>
+    :root{
+      --bg1:#fff7f9; /* pembe çok açık */
+      --bg2:#ffe9f0;
+      --ink:#2a2a2a;
+      --accent:#ff3b7f;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --shadow:0 10px 25px rgba(0,0,0,.08);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--ink);
+      background: radial-gradient(1200px 800px at 20% -10%, var(--bg2), transparent),
+                  radial-gradient(1000px 700px at 120% 20%, var(--bg2), transparent),
+                  var(--bg1);
+    }
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:26px;
+    }
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      background:#fff;border:1px solid #ffd2e1;color:#bf125d;
+      padding:6px 12px;border-radius:999px;font-size:13px;box-shadow: var(--shadow);
+    }
+    h1{
+      font-size: clamp(36px, 7vw, 64px);
+      line-height:1.05;
+      margin: 6px 0 0;
+      letter-spacing: .5px;
+      text-align:center;
+    }
+    h1 .pop{color:var(--accent); position:relative}
+    h1 .pop::after{
+      content:"✨";
+      position:absolute; right:-1.2ch; top:-.3em; font-size:.6em; animation: twinkle 2.2s infinite ease-in-out;
+    }
+    @keyframes twinkle{ 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-2px) rotate(10deg)} }
+
+    .sub{color:var(--muted); text-align:center; font-size:18px}
+
+    .grid{
+      width:100%;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:20px;
+    }
+    @media (min-width: 720px){
+      .grid{ grid-template-columns: 1fr 1fr; }
+    }
+    figure.card{
+      margin:0; background:var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow:hidden; border:1px solid #ffe1ea;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    figure.card:hover{ transform: translateY(-2px); box-shadow:0 14px 30px rgba(0,0,0,.10) }
+    .img-wrap{ position:relative; aspect-ratio: 4/3; background:#fff3f7; display:block; overflow:hidden }
+    .img-wrap img{ width:100%; height:100%; object-fit:cover; display:block }
+    figcaption{ padding:14px 16px 18px }
+    .title{ font-weight:700; font-size: 20px }
+    .note{ color:var(--muted); font-size:14px; margin-top:4px }
+
+    .footer{
+      margin-top:16px; color:#9ca3af; font-size:13px; text-align:center
+    }
+    .confetti{
+      position:fixed; inset:0; pointer-events:none; z-index:0; mask-image: radial-gradient(60% 60% at 50% 20%, black 30%, transparent 70%);
+    }
+    .confetti span{
+      position:absolute; width:6px; height:10px; background: hsl(var(--h) 80% 60%);
+      top:-10px; left: var(--x);
+      transform: rotate(var(--r)); border-radius: 2px;
+      animation: fall linear var(--d) infinite;
+    }
+    @keyframes fall{ to{ transform: translateY(110vh) rotate(calc(var(--r) + 1turn)) } }
+  </style>
+</head>
+<body>
+  <!-- Basit konfeti süsü -->
+  <div class="confetti" aria-hidden="true" id="confetti"></div>
+
+  <main class="wrap">
+    <div class="badge" aria-hidden="true">🎉 Sürpriz Tamamlandı</div>
+    <h1><span class="pop">KAZANDIN!</span></h1>
+    <p class="sub">Hazine avını bitirdin; ödüllerin bu tatlılar 🍰</p>
+
+    <section class="grid" aria-label="Ödül Tatlıları">
+      <figure class="card">
+        <a class="img-wrap" href="#" aria-label="Ekler Tatlısı görseli">
+          <!-- Dilersen aşağıdaki src'leri kendi fotoğraflarınla değiştir -->
+          <img src="https://www.saklitatlarpastanesi.com/_next/image?url=https%3A%2F%2Fadmin.saklitatlar.net%2Fuploads%2F0fb91e35_9cd6_446e_a4ab_259a780b3e73_d66196b299.jpg&w=3840&q=75" alt="Ekler Tatlısı" />
+        </a>
+        <figcaption>
+          <div class="title">Ekler Tatlısı</div>
+          <div class="note">Kremasıyla kalpleri çalan klasik ödül ✨</div>
+        </figcaption>
+      </figure>
+
+      <figure class="card">
+        <a class="img-wrap" href="#" aria-label="Magnolya görseli">
+          <img src="https://static.daktilo.com/sites/1178/uploads/2024/07/05/magnolia-tarifi-1720186801.webp" alt="Magnolya" />
+        </a>
+        <figcaption>
+          <div class="title">Magnolya</div>
+          <div class="note">Yumuşacık ve meyveli bir mutlu son 🍓</div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <p class="footer">(Win)</p>
+  </main>
+
+  <script>
+    // Minik konfeti parçacıkları
+    const root = document.getElementById('confetti');
+    const N = 70;
+    for(let i=0;i<N;i++){
+      const s = document.createElement('span');
+      s.style.setProperty('--x', Math.random()*100 + 'vw');
+      s.style.setProperty('--r', Math.random()*360 + 'deg');
+      s.style.setProperty('--h', Math.floor(Math.random()*360));
+      s.style.setProperty('--d', (4 + Math.random()*5) + 's');
+      root.appendChild(s);
+    }
+  </script>
+</body>
+</html>
